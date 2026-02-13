@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<stdbool.h>
 #include<cstdlib>
-#define bit 9
+#define bit 8
 void input(bool a[]){
 	printf("Enter a byte of data with sign bit:");
 	for(int i=0;i<bit;i++){
@@ -27,24 +27,24 @@ void Arithmetic_shift(bool a[],bool mode){
 	}
 }
 void menu(bool a[]){
-	int ch;
+	char ch;
 	while(true){
 	printf("\n1.Arithmetic shift left\n2.Arithmetic shift right\n3.Display\n4.New session:\nAny key to exit:");
-	scanf("%d",&ch);
+	scanf(" %c",&ch);
 	switch(ch){
-		case 1:
+		case '1':
 			Arithmetic_shift(a,0);
 			break;
-		case 2:
+		case '2':
 			Arithmetic_shift(a,1);
 			break;
-		case 3:
+		case '3':
 			for(int i=0;i<bit;i++){
 				printf("%d",a[i]);
 			}
 			printf("\n");
 			break;
-		case 4:
+		case '4':
 			return;
 		default:
 			exit(0);

@@ -5,7 +5,7 @@ bool notG(bool a){
 	return 1;
 }
 int main(){
-	int a;
+	bool a;
 	printf("Sujal Shrestha\n");
 	printf("Enter a binary number:");
 	while(scanf("%d",&a)){

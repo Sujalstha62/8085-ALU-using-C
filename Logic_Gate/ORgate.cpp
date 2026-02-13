@@ -1,8 +1,8 @@
 #include<stdio.h>
 #include<stdbool.h>
 bool orG(bool a,bool b){
-	if(a==0 && b==0)return 0;
-	return 1;
+	if(a==1 || b==1)return 1;
+	return 0;
 }
 int main(){
 	int a,b;

@@ -8,20 +8,22 @@ bool* get_register(char name, bool *A, bool *B, bool *C, bool *D, bool *E, bool 
         case 'C': return C; 
 		case 'D': return D;
         case 'E': return E; 
-		case 'H': return H;
+		case 'H': return H;	
         case 'L': return L;
         default: return NULL;
     }
 }
 void input(bool a[]){
+	int temp;
 	printf("Enter a byte of data:");
 	for(int i=0;i<bit;i++){
-		scanf("%d",&a[i]);
-		if(a[i]<0||a[i]>1){
+		scanf("%d",&temp);
+		if(temp<0||temp>1){
 			printf("Error input\n");
 			i--;
 			continue;
 		}
+		a[i]=(bool)temp;
 	}
 }
 void MOV(bool A[],bool B[]){
@@ -166,7 +168,7 @@ int main(){
 				else printf("Invalid register select!!");
 				break;
 			case 3:
-				printf("1.AND\n2.OR\n3.NOT\n4.NOR\n5.NAND\n6.XOR\n7.XNOR\nEnter your choice:");
+				printf("\n1.AND\n2.OR\n3.NOT\n4.NOR\n5.NAND\n6.XOR\n7.XNOR\nEnter your choice:");
 				scanf("%d",&ch);
 				printf("Enter the distination register and source register:");
 				scanf(" %c %c", &t1, &t2);
@@ -197,7 +199,7 @@ int main(){
 				}
 				break;
 			case 4:
-				printf("1.Logical shift left\n2.Logical shift right\n3.Circular shift left\n4.Circular shift right\n5.Arithmetic shift left\n6.Arithmetic shift right\nEnter your choice:");
+				printf("\n1.Logical shift left\n2.Logical shift right\n3.Circular shift left\n4.Circular shift right\n5.Arithmetic shift left\n6.Arithmetic shift right\nEnter your choice:");
 				scanf("%d",&ch);
 				printf("Select register:");
 				scanf(" %c", &t1);
@@ -248,7 +250,7 @@ int main(){
 				}
 				break;
 			case 6:
-				printf("1.Set Carry\n2.Reset carry\nEnter your choice:");
+				printf("\n1.Set Carry\n2.Reset carry\nEnter your choice:");
 				scanf("%d",&ch);
 				if(ch==1) CY=1;
 				if(ch==2) CY=0;

@@ -14,7 +14,7 @@ int main(){
 			printf("Enter two binary number:");
 			continue;
 		}
-		printf("%d nor %d = %d\n",a,b,xorG(a,b));
+		printf("%d xor %d = %d\n",a,b,xorG(a,b));
 		printf("Enter two binary number:");
 	}
 }

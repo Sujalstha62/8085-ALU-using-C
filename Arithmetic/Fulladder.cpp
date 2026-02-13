@@ -41,23 +41,23 @@ void display(bool a[],bool &carry){
 	printf("\n");
 }
 void menu(bool a[],bool b[],bool &carry){
-	int ch;
+	char ch;
 	while(true){
 		printf("\n1.Add without carry\n2.Add with carry\n3.Display\n4.New session\n(Any key to exit):");
-		scanf("%d",&ch);
+		scanf(" %c",&ch);
 		switch(ch){
-			case 1:
+			case '1':
 				carry=0;
 				Add(a,b,carry);
 				break;
-			case 2:
+			case '2':
 				carry=1;
 				Add(a,b,carry);
 				break;
-			case 3:
+			case '3':
 				display(a,carry);
 				break;
-			case 4:
+			case '4':
 				return;
 			default:
 				exit(0);
@@ -66,12 +66,12 @@ void menu(bool a[],bool b[],bool &carry){
 }
 int main(){
 	bool a[bit],b[bit],carry;
-	int ch;
+	char ch;
 	while(true){
 		printf("1.Input data\n(Any key to exit):");
-		scanf("%d",&ch);
+		scanf(" %c",&ch);
 		switch(ch){
-			case 1:
+			case '1':
 				input(a,b,carry);
 				menu(a,b,carry);
 				break;
