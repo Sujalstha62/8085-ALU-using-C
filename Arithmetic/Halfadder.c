@@ -1,9 +1,11 @@
 #include<stdio.h>
-#include<cstdlib>
+#include<stdlib.h>
+#include<stdbool.h>
 #define bit 8
-void input(bool a[],bool b[],bool &carry){
+void input(bool a[],bool b[]){
+	int i;
 	printf("Enter a byte of data:");
-	for(int i=0;i<bit;i++){
+	for(i=0;i<bit;i++){
 		scanf("%d",&a[i]);
 		if(a[i]<0||a[i]>1){
 				printf("Error input\n");
@@ -12,7 +14,7 @@ void input(bool a[],bool b[],bool &carry){
 		}
 	}
 	printf("Enter a byte of data:");
-	for(int i=0;i<bit;i++){
+	for(i=0;i<bit;i++){
 		scanf("%d",&b[i]);
 		if(b[i]<0||b[i]>1){
 			printf("Error input\n");
@@ -21,43 +23,37 @@ void input(bool a[],bool b[],bool &carry){
 		}
 	}
 }
-void Add(bool a[],bool b[],bool &carry){
-	int temp;
-	for(int i=1;i<=bit;i++){
-		temp=a[bit-i]+b[bit-i]+carry;
-		if(temp>1){
-			temp=temp-2;
-			carry=1;
-		}
-		else carry=0;
-		a[bit-i]=temp;
+void half_add(bool a[],bool b[],bool *carry){
+	int i;
+	bool b1,b2;
+	for(i=bit-1;i>=0;i--){
+		b1=a[i];
+		b2=b[i];
+		a[i]=b1!=b2;
 	}
+	*carry=b1&&b2;
 }
-void display(bool a[],bool &carry){
-	printf("%d",carry);
-	for(int i=0;i<bit;i++){
+void display(bool a[],bool *carry){
+	int i;
+	printf("%d",*carry);
+	for(i=0;i<bit;i++){
 		printf("%d",a[i]);
 	}
 	printf("\n");
 }
-void menu(bool a[],bool b[],bool &carry){
+void menu(bool a[],bool b[],bool *carry){
 	char ch;
 	while(true){
-		printf("\n1.Add without carry\n2.Add with carry\n3.Display\n4.New session\n(Any key to exit):");
+		printf("\n1.Add \n2.Display\n3.New session\n(Any key to exit):");
 		scanf(" %c",&ch);
 		switch(ch){
 			case '1':
-				carry=0;
-				Add(a,b,carry);
+				half_add(a,b,carry);
 				break;
 			case '2':
-				carry=1;
-				Add(a,b,carry);
-				break;
-			case '3':
 				display(a,carry);
 				break;
-			case '4':
+			case '3':
 				return;
 			default:
 				exit(0);
@@ -65,15 +61,15 @@ void menu(bool a[],bool b[],bool &carry){
 	}
 }
 int main(){
-	bool a[bit],b[bit],carry;
+	bool a[bit],b[bit],carry=0;
 	char ch;
 	while(true){
 		printf("1.Input data\n(Any key to exit):");
 		scanf(" %c",&ch);
 		switch(ch){
 			case '1':
-				input(a,b,carry);
-				menu(a,b,carry);
+				input(a,b);
+				menu(a,b,&carry);
 				break;
 			default:
 				printf("Program terminated!!");
